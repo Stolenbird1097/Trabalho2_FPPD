@@ -1,0 +1,115 @@
+Início: Fri Nov 27 16:46:06 -03 2026
+Job:    47727
+Nós:    atlantica01
+Config: sequencial
+== Repetição 1
+Sequencial: N=5000, host=atlantica01
+Tempo de geração:       0.650 s
+Tempo de multiplicação: 175.277 s
+Tempo total:            175.927 s
+Verificação:
+  C[0][0]     = 1258.020374730495860
+  C[0][N-1]   = 1241.550055251352887
+  C[N-1][0]   = 1270.113238248784455
+  C[N-1][N-1] = 1249.674561229925530
+  Checksum    = 31248548289.730186462402344
+== Repetição 2
+Sequencial: N=5000, host=atlantica01
+Tempo de geração:       0.651 s
+Tempo de multiplicação: 175.501 s
+Tempo total:            176.152 s
+Verificação:
+  C[0][0]     = 1258.020374730495860
+  C[0][N-1]   = 1241.550055251352887
+  C[N-1][0]   = 1270.113238248784455
+  C[N-1][N-1] = 1249.674561229925530
+  Checksum    = 31248548289.730186462402344
+== Repetição 3
+Sequencial: N=5000, host=atlantica01
+Tempo de geração:       0.651 s
+Tempo de multiplicação: 175.154 s
+Tempo total:            175.805 s
+Verificação:
+  C[0][0]     = 1258.020374730495860
+  C[0][N-1]   = 1241.550055251352887
+  C[N-1][0]   = 1270.113238248784455
+  C[N-1][N-1] = 1249.674561229925530
+  Checksum    = 31248548289.730186462402344
+== Repetição 4
+Sequencial: N=5000, host=atlantica01
+Tempo de geração:       0.652 s
+Tempo de multiplicação: 174.921 s
+Tempo total:            175.573 s
+Verificação:
+  C[0][0]     = 1258.020374730495860
+  C[0][N-1]   = 1241.550055251352887
+  C[N-1][0]   = 1270.113238248784455
+  C[N-1][N-1] = 1249.674561229925530
+  Checksum    = 31248548289.730186462402344
+== Repetição 5
+Sequencial: N=5000, host=atlantica01
+Tempo de geração:       0.652 s
+Tempo de multiplicação: 174.949 s
+Tempo total:            175.600 s
+Verificação:
+  C[0][0]     = 1258.020374730495860
+  C[0][N-1]   = 1241.550055251352887
+  C[N-1][0]   = 1270.113238248784455
+  C[N-1][N-1] = 1249.674561229925530
+  Checksum    = 31248548289.730186462402344
+== Repetição 6
+Sequencial: N=5000, host=atlantica01
+Tempo de geração:       0.653 s
+Tempo de multiplicação: 174.939 s
+Tempo total:            175.592 s
+Verificação:
+  C[0][0]     = 1258.020374730495860
+  C[0][N-1]   = 1241.550055251352887
+  C[N-1][0]   = 1270.113238248784455
+  C[N-1][N-1] = 1249.674561229925530
+  Checksum    = 31248548289.730186462402344
+== Repetição 7
+Sequencial: N=5000, host=atlantica01
+Tempo de geração:       0.650 s
+Tempo de multiplicação: 174.962 s
+Tempo total:            175.612 s
+Verificação:
+  C[0][0]     = 1258.020374730495860
+  C[0][N-1]   = 1241.550055251352887
+  C[N-1][0]   = 1270.113238248784455
+  C[N-1][N-1] = 1249.674561229925530
+  Checksum    = 31248548289.730186462402344
+== Repetição 8
+Sequencial: N=5000, host=atlantica01
+Tempo de geração:       0.650 s
+Tempo de multiplicação: 175.049 s
+Tempo total:            175.700 s
+Verificação:
+  C[0][0]     = 1258.020374730495860
+  C[0][N-1]   = 1241.550055251352887
+  C[N-1][0]   = 1270.113238248784455
+  C[N-1][N-1] = 1249.674561229925530
+  Checksum    = 31248548289.730186462402344
+== Repetição 9
+Sequencial: N=5000, host=atlantica01
+Tempo de geração:       0.653 s
+Tempo de multiplicação: 175.009 s
+Tempo total:            175.662 s
+Verificação:
+  C[0][0]     = 1258.020374730495860
+  C[0][N-1]   = 1241.550055251352887
+  C[N-1][0]   = 1270.113238248784455
+  C[N-1][N-1] = 1249.674561229925530
+  Checksum    = 31248548289.730186462402344
+== Repetição 10
+Sequencial: N=5000, host=atlantica01
+Tempo de geração:       0.652 s
+Tempo de multiplicação: 175.212 s
+Tempo total:            175.863 s
+Verificação:
+  C[0][0]     = 1258.020374730495860
+  C[0][N-1]   = 1241.550055251352887
+  C[N-1][0]   = 1270.113238248784455
+  C[N-1][N-1] = 1249.674561229925530
+  Checksum    = 31248548289.730186462402344
+Fim:    Fri Nov 27 17:15:24 -03 2026
