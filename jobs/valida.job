@@ -1,0 +1,44 @@
+#!/bin/bash
+#SBATCH -J valida
+#SBATCH -N 2
+#SBATCH --ntasks-per-node=16
+#SBATCH --exclusive
+#SBATCH -t 00:15:00
+#SBATCH -o resultados/validacao/%x.%j.out
+
+# Validação da versão paralela (NÃO é medição): N = 500, compara o checksum com o sequencial.
+# Compilar antes no frontend, a partir da RAIZ do repositório:
+#   (cd sequencial && go build -o sequencial .) && (cd paralelo && go build -o paralelo .)
+#   mkdir -p resultados/validacao && sbatch jobs/valida.job
+
+export PATH=/LADAPPs/Go/go-1.23.2/bin:/LADAPPs/OpenMPI/openmpi-4.1.1/bin:$PATH
+export LD_LIBRARY_PATH=/LADAPPs/OpenMPI/openmpi-4.1.1/lib:$LD_LIBRARY_PATH
+cd "$SLURM_SUBMIT_DIR"
+
+N=500
+NO1=$(scontrol show hostnames "$SLURM_JOB_NODELIST" | head -1)
+echo "Início: $(date)"
+echo "Job:    $SLURM_JOB_ID"
+echo "Nós:    $SLURM_JOB_NODELIST"
+
+echo "== sequencial -n $N"
+REF=$(./sequencial/sequencial -n $N | tee /dev/stderr | grep 'Checksum')
+echo "Referência: $REF"
+
+falhas=0
+confere() {   # $1 = descrição, resto = comando
+  local desc=$1; shift
+  echo "== $desc"
+  local saida; saida=$("$@" 2>&1); echo "$saida"
+  local cs; cs=$(echo "$saida" | grep 'Checksum')
+  if [ "$cs" = "$REF" ]; then echo "RESULTADO $desc: OK"; else echo "RESULTADO $desc: DIFERENTE"; falhas=$((falhas+1)); fi
+}
+
+for P in 1 2 3 7 16; do
+  confere "P=$P em 1 nó" mpirun -np $P --host "$NO1:16" --bind-to core ./paralelo/paralelo -n $N
+done
+confere "P=8 em 2 nós (4 por nó)" mpirun -np 8 --map-by ppr:4:node --bind-to core ./paralelo/paralelo -n $N
+confere "P=32 em 1 nó (oversubscribe)" mpirun -np 32 --host "$NO1:32" --oversubscribe --bind-to none ./paralelo/paralelo -n $N
+
+echo "== Falhas: $falhas"
+echo "Fim:    $(date)"

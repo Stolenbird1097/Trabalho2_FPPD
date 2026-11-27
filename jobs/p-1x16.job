@@ -1,0 +1,42 @@
+#!/bin/bash
+#SBATCH -J p-1x16
+#SBATCH -N 1
+#SBATCH --ntasks-per-node=16
+#SBATCH --exclusive
+#SBATCH -t 00:30:00
+#SBATCH -o resultados/out/%x.%j.out
+
+# Versão paralela, configuração 1x16 (1 nó(s) x 16 processos por nó = 16 processos).
+# 16 processos = 1 por thread de hardware (Hyper-Threading). Se o mpirun recusar o
+# --map-by hwthread, troque por --use-hwthread-cpus --bind-to hwthread (confirmar no LAD).
+# 10 repetições com N = 5000, nós exclusivos.
+# Submeter a partir da RAIZ do repositório, com o binário já compilado no frontend:
+#   (cd paralelo && go build -o paralelo .)
+#   mkdir -p resultados/out && sbatch jobs/p-1x16.job
+
+export PATH=/LADAPPs/Go/go-1.23.2/bin:/LADAPPs/OpenMPI/openmpi-4.1.1/bin:$PATH
+export LD_LIBRARY_PATH=/LADAPPs/OpenMPI/openmpi-4.1.1/lib:$LD_LIBRARY_PATH
+cd "$SLURM_SUBMIT_DIR"
+
+NOS=1
+PPN=16
+NP=16
+MPIOPTS="--map-by hwthread --bind-to hwthread"
+
+echo "Início: $(date)"
+echo "Job:    $SLURM_JOB_ID"
+echo "Nós:    $SLURM_JOB_NODELIST"
+echo "Config: ${NOS}x${PPN} (np=$NP)"
+echo "mpirun: mpirun -np $NP $MPIOPTS ./paralelo/paralelo"
+
+for r in $(seq 1 10); do
+  echo "== Repetição $r"
+  if [ "$r" -eq 1 ]; then
+    # Só na 1ª repetição: mostra onde cada processo ficou (vai para o mesmo .out).
+    mpirun -np $NP $MPIOPTS --report-bindings ./paralelo/paralelo
+  else
+    mpirun -np $NP $MPIOPTS ./paralelo/paralelo
+  fi
+done
+
+echo "Fim:    $(date)"
