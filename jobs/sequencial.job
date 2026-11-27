@@ -1,0 +1,28 @@
+#!/bin/bash
+#SBATCH -J sequencial
+#SBATCH -N 1
+#SBATCH -n 1
+#SBATCH --exclusive
+#SBATCH -t 01:00:00
+#SBATCH -o resultados/out/%x.%j.out
+
+# Medição da versão sequencial: 10 repetições com N = 5000, num nó exclusivo.
+# Igual ao sequencial.job fornecido; só muda o caminho do binário e do .out,
+# para todos os jobs ficarem em jobs/ e todos os .out em resultados/out/.
+# Submeter a partir da RAIZ do repositório:
+#   (cd sequencial && go build -o sequencial .)
+#   mkdir -p resultados/out && sbatch jobs/sequencial.job
+
+cd "$SLURM_SUBMIT_DIR"
+
+echo "Início: $(date)"
+echo "Job:    $SLURM_JOB_ID"
+echo "Nós:    $SLURM_JOB_NODELIST"
+echo "Config: sequencial"
+
+for r in $(seq 1 10); do
+  echo "== Repetição $r"
+  ./sequencial/sequencial
+done
+
+echo "Fim:    $(date)"

@@ -1,0 +1,26 @@
+#!/bin/bash
+#SBATCH -J hello
+#SBATCH -N 2
+#SBATCH --ntasks-per-node=8
+#SBATCH --exclusive
+#SBATCH -t 00:05:00
+#SBATCH -o resultados/out/%x.%j.out
+
+# Entregável obrigatório: 01-hello em 2 nós + lscpu de um nó de computação.
+# Requer ~/lad-go-mpi compilado (ver guia/setup-lad.md, seção 3).
+# Submeter a partir da RAIZ do repositório: sbatch jobs/hello.job
+
+export PATH=/LADAPPs/OpenMPI/openmpi-4.1.1/bin:$PATH
+export LD_LIBRARY_PATH=/LADAPPs/OpenMPI/openmpi-4.1.1/lib:$LD_LIBRARY_PATH
+cd "$SLURM_SUBMIT_DIR"
+
+echo "Início: $(date)"
+echo "Job:    $SLURM_JOB_ID"
+echo "Nós:    $SLURM_JOB_NODELIST"
+
+mpirun -np 16 --map-by ppr:8:node ~/lad-go-mpi/bin/01-hello
+
+echo "== lscpu (nó $(hostname))"
+lscpu
+
+echo "Fim:    $(date)"
