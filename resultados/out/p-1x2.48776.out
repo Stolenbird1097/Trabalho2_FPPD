@@ -1,0 +1,178 @@
+Início: Mon Nov 30 11:49:47 -03 2026
+Job:    48776
+Nós:    atlantica03
+Config: 1x2 (np=2)
+mpirun: mpirun -np 2 --map-by ppr:2:node --bind-to core ./paralelo/paralelo
+== Repetição 1
+[atlantica03:2509773] MCW rank 0 bound to socket 0[core 0[hwt 0-1]]: [BB/../../..][../../../..]
+[atlantica03:2509773] MCW rank 1 bound to socket 0[core 1[hwt 0-1]]: [../BB/../..][../../../..]
+Paralelo: N=5000, processos=2, host=atlantica03 (rank 0)
+Divisão: blocos de linhas de A, 2500 a 2500 linhas por processo
+Tempo de geração:       0.658 s
+Tempo de distribuição:  0.175 s
+Tempo de cálculo:       129.036 s
+Tempo de coleta:        0.065 s
+Tempo total:            129.935 s
+Cálculo rank 0: 129.036 s (host=atlantica03, linhas=2500, distribuição=0.175 s)
+Cálculo rank 1: 128.510 s (host=atlantica03, linhas=2500, distribuição=0.175 s)
+Cálculo por processo:   min=128.510 s, mediana=128.773 s, max=129.036 s
+Verificação:
+  C[0][0]     = 1258.020374730495860
+  C[0][N-1]   = 1241.550055251352887
+  C[N-1][0]   = 1270.113238248784455
+  C[N-1][N-1] = 1249.674561229925530
+  Checksum    = 31248548289.730186462402344
+== Repetição 2
+Paralelo: N=5000, processos=2, host=atlantica03 (rank 0)
+Divisão: blocos de linhas de A, 2500 a 2500 linhas por processo
+Tempo de geração:       0.657 s
+Tempo de distribuição:  0.173 s
+Tempo de cálculo:       128.962 s
+Tempo de coleta:        0.065 s
+Tempo total:            129.857 s
+Cálculo rank 0: 128.962 s (host=atlantica03, linhas=2500, distribuição=0.173 s)
+Cálculo rank 1: 128.509 s (host=atlantica03, linhas=2500, distribuição=0.173 s)
+Cálculo por processo:   min=128.509 s, mediana=128.735 s, max=128.962 s
+Verificação:
+  C[0][0]     = 1258.020374730495860
+  C[0][N-1]   = 1241.550055251352887
+  C[N-1][0]   = 1270.113238248784455
+  C[N-1][N-1] = 1249.674561229925530
+  Checksum    = 31248548289.730186462402344
+== Repetição 3
+Paralelo: N=5000, processos=2, host=atlantica03 (rank 0)
+Divisão: blocos de linhas de A, 2500 a 2500 linhas por processo
+Tempo de geração:       0.658 s
+Tempo de distribuição:  0.198 s
+Tempo de cálculo:       128.910 s
+Tempo de coleta:        0.064 s
+Tempo total:            129.830 s
+Cálculo rank 0: 128.910 s (host=atlantica03, linhas=2500, distribuição=0.198 s)
+Cálculo rank 1: 128.599 s (host=atlantica03, linhas=2500, distribuição=0.198 s)
+Cálculo por processo:   min=128.599 s, mediana=128.754 s, max=128.910 s
+Verificação:
+  C[0][0]     = 1258.020374730495860
+  C[0][N-1]   = 1241.550055251352887
+  C[N-1][0]   = 1270.113238248784455
+  C[N-1][N-1] = 1249.674561229925530
+  Checksum    = 31248548289.730186462402344
+== Repetição 4
+Paralelo: N=5000, processos=2, host=atlantica03 (rank 0)
+Divisão: blocos de linhas de A, 2500 a 2500 linhas por processo
+Tempo de geração:       0.654 s
+Tempo de distribuição:  0.173 s
+Tempo de cálculo:       128.983 s
+Tempo de coleta:        0.066 s
+Tempo total:            129.876 s
+Cálculo rank 0: 128.982 s (host=atlantica03, linhas=2500, distribuição=0.173 s)
+Cálculo rank 1: 128.680 s (host=atlantica03, linhas=2500, distribuição=0.173 s)
+Cálculo por processo:   min=128.680 s, mediana=128.831 s, max=128.982 s
+Verificação:
+  C[0][0]     = 1258.020374730495860
+  C[0][N-1]   = 1241.550055251352887
+  C[N-1][0]   = 1270.113238248784455
+  C[N-1][N-1] = 1249.674561229925530
+  Checksum    = 31248548289.730186462402344
+== Repetição 5
+Paralelo: N=5000, processos=2, host=atlantica03 (rank 0)
+Divisão: blocos de linhas de A, 2500 a 2500 linhas por processo
+Tempo de geração:       0.658 s
+Tempo de distribuição:  0.172 s
+Tempo de cálculo:       129.082 s
+Tempo de coleta:        0.066 s
+Tempo total:            129.978 s
+Cálculo rank 0: 129.082 s (host=atlantica03, linhas=2500, distribuição=0.172 s)
+Cálculo rank 1: 128.647 s (host=atlantica03, linhas=2500, distribuição=0.172 s)
+Cálculo por processo:   min=128.647 s, mediana=128.864 s, max=129.082 s
+Verificação:
+  C[0][0]     = 1258.020374730495860
+  C[0][N-1]   = 1241.550055251352887
+  C[N-1][0]   = 1270.113238248784455
+  C[N-1][N-1] = 1249.674561229925530
+  Checksum    = 31248548289.730186462402344
+== Repetição 6
+Paralelo: N=5000, processos=2, host=atlantica03 (rank 0)
+Divisão: blocos de linhas de A, 2500 a 2500 linhas por processo
+Tempo de geração:       0.655 s
+Tempo de distribuição:  0.173 s
+Tempo de cálculo:       129.182 s
+Tempo de coleta:        0.065 s
+Tempo total:            130.076 s
+Cálculo rank 0: 129.182 s (host=atlantica03, linhas=2500, distribuição=0.173 s)
+Cálculo rank 1: 128.718 s (host=atlantica03, linhas=2500, distribuição=0.173 s)
+Cálculo por processo:   min=128.718 s, mediana=128.950 s, max=129.182 s
+Verificação:
+  C[0][0]     = 1258.020374730495860
+  C[0][N-1]   = 1241.550055251352887
+  C[N-1][0]   = 1270.113238248784455
+  C[N-1][N-1] = 1249.674561229925530
+  Checksum    = 31248548289.730186462402344
+== Repetição 7
+Paralelo: N=5000, processos=2, host=atlantica03 (rank 0)
+Divisão: blocos de linhas de A, 2500 a 2500 linhas por processo
+Tempo de geração:       0.659 s
+Tempo de distribuição:  0.208 s
+Tempo de cálculo:       129.142 s
+Tempo de coleta:        0.066 s
+Tempo total:            130.075 s
+Cálculo rank 0: 129.142 s (host=atlantica03, linhas=2500, distribuição=0.208 s)
+Cálculo rank 1: 128.502 s (host=atlantica03, linhas=2500, distribuição=0.208 s)
+Cálculo por processo:   min=128.502 s, mediana=128.822 s, max=129.142 s
+Verificação:
+  C[0][0]     = 1258.020374730495860
+  C[0][N-1]   = 1241.550055251352887
+  C[N-1][0]   = 1270.113238248784455
+  C[N-1][N-1] = 1249.674561229925530
+  Checksum    = 31248548289.730186462402344
+== Repetição 8
+Paralelo: N=5000, processos=2, host=atlantica03 (rank 0)
+Divisão: blocos de linhas de A, 2500 a 2500 linhas por processo
+Tempo de geração:       0.657 s
+Tempo de distribuição:  0.172 s
+Tempo de cálculo:       128.913 s
+Tempo de coleta:        0.064 s
+Tempo total:            129.807 s
+Cálculo rank 0: 128.913 s (host=atlantica03, linhas=2500, distribuição=0.172 s)
+Cálculo rank 1: 128.652 s (host=atlantica03, linhas=2500, distribuição=0.172 s)
+Cálculo por processo:   min=128.652 s, mediana=128.782 s, max=128.913 s
+Verificação:
+  C[0][0]     = 1258.020374730495860
+  C[0][N-1]   = 1241.550055251352887
+  C[N-1][0]   = 1270.113238248784455
+  C[N-1][N-1] = 1249.674561229925530
+  Checksum    = 31248548289.730186462402344
+== Repetição 9
+Paralelo: N=5000, processos=2, host=atlantica03 (rank 0)
+Divisão: blocos de linhas de A, 2500 a 2500 linhas por processo
+Tempo de geração:       0.655 s
+Tempo de distribuição:  0.173 s
+Tempo de cálculo:       129.047 s
+Tempo de coleta:        0.065 s
+Tempo total:            129.941 s
+Cálculo rank 0: 129.047 s (host=atlantica03, linhas=2500, distribuição=0.173 s)
+Cálculo rank 1: 128.804 s (host=atlantica03, linhas=2500, distribuição=0.173 s)
+Cálculo por processo:   min=128.804 s, mediana=128.926 s, max=129.047 s
+Verificação:
+  C[0][0]     = 1258.020374730495860
+  C[0][N-1]   = 1241.550055251352887
+  C[N-1][0]   = 1270.113238248784455
+  C[N-1][N-1] = 1249.674561229925530
+  Checksum    = 31248548289.730186462402344
+== Repetição 10
+Paralelo: N=5000, processos=2, host=atlantica03 (rank 0)
+Divisão: blocos de linhas de A, 2500 a 2500 linhas por processo
+Tempo de geração:       0.657 s
+Tempo de distribuição:  0.172 s
+Tempo de cálculo:       129.334 s
+Tempo de coleta:        0.065 s
+Tempo total:            130.228 s
+Cálculo rank 0: 129.333 s (host=atlantica03, linhas=2500, distribuição=0.172 s)
+Cálculo rank 1: 128.644 s (host=atlantica03, linhas=2500, distribuição=0.172 s)
+Cálculo por processo:   min=128.644 s, mediana=128.989 s, max=129.333 s
+Verificação:
+  C[0][0]     = 1258.020374730495860
+  C[0][N-1]   = 1241.550055251352887
+  C[N-1][0]   = 1270.113238248784455
+  C[N-1][N-1] = 1249.674561229925530
+  Checksum    = 31248548289.730186462402344
+Fim:    Mon Nov 30 12:11:29 -03 2026

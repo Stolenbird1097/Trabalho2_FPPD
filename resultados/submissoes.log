@@ -1,0 +1,12 @@
+nohup: ignoring input
+2026-11-30 11:45:37  jobs/p-1x8.job  ->  Submitted batch job 48772
+2026-11-30 11:45:42  jobs/p-4x8.job  ->  Submitted batch job 48773
+2026-11-30 11:49:47  jobs/p-1x2.job  ->  Submitted batch job 48776
+2026-11-30 11:56:52  jobs/p-2x8.job  ->  Submitted batch job 48783
+2026-11-30 12:03:57  jobs/p-1x4.job  ->  Submitted batch job 48784
+2026-11-30 12:12:03  jobs/p-4x2.job  ->  Submitted batch job 48785
+2026-11-30 12:19:08  jobs/p-1x6.job  ->  Submitted batch job 48790
+2026-11-30 12:25:13  jobs/p-2x4.job  ->  Submitted batch job 48791
+2026-11-30 12:33:18  jobs/p-1x16.job  ->  Submitted batch job 48793
+2026-11-30 12:36:23  jobs/p-1x32.job  ->  Submitted batch job 48795
+2026-11-30 12:36:28  todos submetidos
