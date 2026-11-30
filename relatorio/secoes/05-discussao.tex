@@ -1,0 +1,99 @@
+% Perguntas 1-2: Tiago | 3-4: Raffaella | 5-6: Arthur
+% Toda resposta cita números da Tabela 1 / figuras, conferíveis nos .out.
+\section{Discussão}
+\label{sec:discussao}
+
+Uma observação atravessa todas as respostas: na multiplicação fornecida, cada linha de
+$C$ percorre $B$ inteira (200\,MB, muito maior que os 16\,MB de L3), então o cálculo é
+limitado pela \textbf{banda de memória de cada socket}, e não pelo número de núcleos.
+Os \texttt{--report-bindings} mostram que, com \texttt{ppr:$k$:node --bind-to core}, o
+OpenMPI preenche primeiro o socket 0. Dividindo as 5000 linhas pelo tempo de cálculo,
+um processo sozinho faz 28,6 linhas/s (sequencial), mas um socket inteiro satura em
+cerca de 40 linhas/s: 38,7 com 2 processos ($1\times2$) e 40,5 com 4 ($1\times4$).
+O desempenho cresce, então, com o número de \emph{sockets} em uso.
+
+\subsection*{1. Fração sequencial e teto de Amdahl}
+Na versão sequencial, a geração das matrizes (única parte que não é paralelizada) leva
+0,6515\,s de 175,681\,s (medianas), logo $f = 0{,}00371$ e o teto de Amdahl é
+$1/f \approx 270$. Para 32 processos, Amdahl prevê $S = 28{,}70$, mas o medido foi
+$9{,}48$ ($4\times8$), um terço do previsto (Fig.~\ref{fig:speedup}). Amdahl supõe que a
+parte paralela escala perfeitamente e ignora a comunicação. No $4\times8$, distribuição
+e coleta somam 2,22\,s (12\,\% do total), mas a maior distância está no próprio cálculo:
+15,61\,s, contra $175{,}03/32 = 5{,}47$\,s ideais, porque 32 processos usam só 8 sockets
+e cada socket satura com 2 processos.
+
+\subsection*{2. Menor tempo, melhor eficiência e \emph{sweet spot}}
+Na série de escalabilidade, o menor tempo é do $4\times8$ (18,526\,s, speedup 9,48) e a
+melhor eficiência é do $1\times2$ (67,6\,\%), que é também a configuração com menos
+processos (Tab.~\ref{tab:resultados}, Fig.~\ref{fig:eficiencia}). De $1\times4$ em diante
+a eficiência fica entre 27\,\% e 35\,\%, e o speedup praticamente dobra cada vez que se
+dobra o número de sockets: o cálculo cai de 62,07\,s ($1\times8$) para 31,95\,s
+($2\times8$) e 15,61\,s ($4\times8$). Como a eficiência do $4\times8$ (29,6\,\%) ainda é
+maior que a do $2\times8$ e o tempo continua caindo, o \emph{sweet spot} desta série é o
+$4\times8$: a aplicação ainda não chegou ao ponto em que mais nós deixam de compensar.
+Considerando também a série de rede, a melhor relação custo-benefício por núcleo é o
+$4\times2$ (60,5\,\% de eficiência com 8 processos), o que confirma que o recurso que
+importa é o número de controladores de memória, não de núcleos.
+
+\subsection*{3. Série de rede}
+Com 8 processos, $1\times8$, $2\times4$ e $4\times2$ levam 64,0, 63,7 e 36,3\,s
+(Fig.~\ref{fig:fases-rede}). A rede aparece onde se espera, na distribuição
+(0,65 $\rightarrow$ 0,94 $\rightarrow$ 1,73\,s) e na coleta do $4\times2$ (1,30\,s, contra
+0,58\,s no $1\times8$): quanto mais nós, mais blocos de 200\,MB atravessam a rede, e todos
+os envios de $A$ e recebimentos de $C$ passam pelo rank 0, um após o outro (contenção do
+rank 0, cuja distribuição é sempre a mais longa). Mas essa perda é de cerca de 1--2\,s e é
+superada pela diferença no cálculo: 62,07, 61,79 e 32,59\,s. O complicador é a
+hierarquia de memória/NUMA: no $1\times8$ os 8 processos dividem os 2 sockets de um nó;
+no $2\times4$ os 4 processos de cada nó ficaram todos no socket 0, ou seja, também são
+2 sockets no total e o cálculo é igual; no $4\times2$ são 4 sockets com 2 processos cada,
+e o cálculo cai à metade. Espalhar os processos por mais nós aumenta a banda de memória
+agregada mais do que custa em comunicação.
+
+\subsection*{4. Série de processos por núcleo}
+Passando de 8 para 16 processos em um nó ($1\times16$, um por \emph{thread} de hardware),
+o tempo sobe de 64,0 para 68,6\,s: o cálculo vai de 62,07 para 65,71\,s
+(Fig.~\ref{fig:fases-proc}). Dois processos no mesmo núcleo físico dividem as unidades
+de execução e as caches L1/L2, e os 16 continuam disputando a mesma banda de memória,
+que já estava saturada com 8. Até a geração, que só o rank 0 executa, fica mais lenta
+(0,69 $\rightarrow$ 1,13\,s), porque o rank 1 divide o núcleo com o rank 0 e fica ativo
+esperando na barreira. Passando das 16 \emph{threads} de hardware ($1\times32$, com
+\texttt{--oversubscribe}), os processos passam a revezar as CPUs pelo escalonador do
+sistema: o tempo sobe para 74,7\,s, a distribuição dobra (2,65\,s) e aparece variação
+entre repetições (71,4 a 78,4\,s) e entre processos. O Hyper-Threading \textbf{não
+compensa} nesta aplicação: ele ajuda quando uma \emph{thread} fica parada esperando a
+memória e há banda sobrando para a outra, mas aqui o gargalo é a própria banda.
+
+\subsection*{5. Tempo de cálculo por processo}
+Na maioria das configurações, os processos levam o mesmo tempo (diferença abaixo de
+1\,\%, Fig.~\ref{fig:calc}), pois as linhas diferem em no máximo uma. As exceções vêm do
+\emph{hardware}, não da divisão. No $1\times6$, os 4 processos do socket 0 levam
+81,9--82,2\,s e os 2 do socket 1 levam 43,2\,s, com o mesmo número de linhas: o socket 0
+tem o dobro de processos disputando a mesma banda. No $2\times8$, os processos do socket 1
+levam cerca de 31,6\,s e os do socket 0, 30,0\,s. No $1\times32$, sem \emph{binding}, os
+tempos vão de 62,6 a 67,5\,s (medianas por rank). Por causa da barreira ao fim do cálculo,
+o tempo da fase é o do processo mais lento, e os mais rápidos ficam ociosos: no $1\times6$,
+os ranks 4 e 5 esperam cerca de 39\,s. Com 3 processos por socket, o cálculo seria próximo
+dos 62\,s do $1\times8$, em vez de 82\,s, o que explica o ganho pequeno do $1\times6$.
+
+\subsection*{6. Resultados inesperados}
+Não houve speedup maior que o número de processos nem acima do teto de Amdahl, e as
+repetições variaram menos de 1,5\,\% (exceto o $1\times32$, explicado na pergunta 4).
+Nada foi descartado nem editado. Quatro resultados contrariam o esperado:
+\begin{itemize}
+  \item \textbf{$1\times4$ quase igual ao $1\times2$} (124,6 contra 129,9\,s): os 4
+        processos ficaram no socket 0, que já estava saturado com 2.
+  \item \textbf{$4\times2$ é 1,76 vez mais rápido que $1\times8$}, apesar de usar a rede:
+        tem o dobro de sockets (pergunta 3).
+  \item \textbf{Nó mais rápido no $4\times8$:} os 8 processos de \texttt{atlantica10}
+        calculam em 8,9--9,0\,s, contra 15,4--15,6\,s em \texttt{atlantica07}--\texttt{09},
+        com o mesmo \emph{binding} e o mesmo número de linhas, nas 10 repetições. A causa
+        provável é uma configuração de memória diferente nesse nó; não conseguimos confirmar,
+        pois o \texttt{lscpu} foi coletado só em \texttt{atlantica03}/\texttt{04}. Pela barreira,
+        isso não reduz o tempo total, já que o mais lento manda.
+  \item \textbf{Distribuição lenta no $2\times8$:} 7,0\,s em todas as repetições, contra
+        1,66\,s no $4\times8$, que envia $B$ pela rede três vezes. Os tempos por processo
+        mostram que o único envio de $B$ pela rede (\texttt{atlantica06} $\rightarrow$
+        \texttt{atlantica07}) levou cerca de 4\,s, enquanto no $4\times8$ os dois envios do rank 0 pela
+        rede terminaram em cerca de 1,2\,s. A suspeita é o enlace entre esses dois nós, mas
+        seria preciso repetir o $2\times8$ em outro par de nós para confirmar.
+\end{itemize}

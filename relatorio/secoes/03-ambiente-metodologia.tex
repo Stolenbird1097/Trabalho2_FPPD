@@ -1,0 +1,47 @@
+% Responsável: Raffaella. Base: resultados/out/hello.47726.out (lscpu), jobs/, resultados/submissoes.log
+\section{Ambiente e metodologia}
+\label{sec:ambiente}
+
+\paragraph{Cluster.}
+Cluster Atlântica do LAD/PUCRS, partição \texttt{LAD\_geral}. Cada nó tem
+2 processadores Intel Xeon E5520 (2,27\,GHz), com 4 núcleos físicos e Hyper-Threading
+cada: 8 núcleos e 16 \emph{threads} de hardware por nó, 2 nós NUMA (CPUs pares no
+socket 0, ímpares no socket 1), 16\,MB de cache L3 e 16\,GB de RAM (\texttt{lscpu} no
+job 47726, que também executou o \texttt{01-hello} em \texttt{atlantica[03-04]}).
+Software: Go 1.23.2, OpenMPI 4.1.1 e \texttt{github.com/mvneves/gompi} v0.4.0.
+
+\paragraph{Configurações e jobs.}
+Todas com $N = 5000$ (nós $\times$ processos por nó). A configuração $1\times8$ foi
+executada uma vez e usada nas três séries.
+\begin{center}\small
+\begin{tabular}{lll}
+  \toprule
+  Série & Configurações (job) & Mapeamento no \texttt{mpirun} \\
+  \midrule
+  referência & sequencial (47727, \texttt{atlantica01}) & -- \\
+  escalabilidade & $1\times2$ (48776), $1\times4$ (48784), $1\times6$ (48790), & \texttt{--map-by ppr:$k$:node --bind-to core} \\
+   & $1\times8$ (48772), $2\times8$ (48783), $4\times8$ (48773) & \\
+  rede & $1\times8$, $2\times4$ (48791), $4\times2$ (48785) & \texttt{--map-by ppr:$k$:node --bind-to core} \\
+  proc./núcleo & $1\times8$, $1\times16$ (48793) & \texttt{--map-by hwthread --bind-to hwthread} \\
+   & $1\times32$ (48795) & \texttt{--oversubscribe --bind-to none} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+O $1\times32$ precisa de \texttt{--oversubscribe}, pois o Slurm reserva no máximo
+16 tarefas por nó; sem \emph{binding}, o escalonador do Linux distribui os 32 processos.
+Na 1ª repetição de cada job, \texttt{--report-bindings} registrou no \texttt{.out}
+onde cada processo ficou; esses registros são usados na discussão.
+
+\paragraph{Procedimento.}
+Todas as execuções, inclusive a sequencial, foram feitas por \texttt{sbatch} com
+\texttt{--exclusive}, na conta \texttt{fppd32010}; nada foi medido no frontend. Cada job
+executa 10 repetições da sua configuração e imprime no início a data,
+\texttt{SLURM\_JOB\_ID} e \texttt{SLURM\_JOB\_NODELIST} e, no fim, a data. Como o
+Atlântica aceita no máximo 2 jobs do usuário na fila, os 10 jobs paralelos foram
+submetidos em 30/11 pelo script \texttt{jobs/submeter.sh}, que roda em segundo plano
+no frontend e só submete o próximo quando há menos de 2 jobs na fila (registro em
+\texttt{resultados/submissoes.log}). Os \texttt{.out} foram guardados sem edição em
+\texttt{resultados/out/}. O \texttt{analise/agrega.py} extrai os tempos para
+\texttt{resultados/execucoes.csv} (uma linha por execução: configuração, repetição,
+job, nós e tempos de cada fase), confere o \emph{checksum} de cada execução e calcula
+mediana, mínimo e máximo. Speedup e eficiência usam as medianas.
