@@ -1,0 +1,35 @@
+% Responsável: Raffaella
+% Base: resultados/out/hello.47726.out (lscpu), jobs/README.md, guia/setup-lad.md
+\section{Ambiente e metodologia}
+\label{sec:ambiente}
+
+\paragraph{Cluster.}
+Cluster Atlântica do LAD/PUCRS, partição \texttt{LAD\_geral}. Cada nó tem
+2 processadores Intel Xeon E5520 (2,27\,GHz), com 4 núcleos físicos e
+Hyper-Threading cada: 8 núcleos e 16 \emph{threads} de hardware por nó,
+2 nós NUMA (CPUs pares no socket 0, ímpares no socket 1), 16\,MB de cache L3
+e 16\,GB de RAM (saída do \texttt{lscpu} no job 47726).
+Software: Go 1.23.2, OpenMPI 4.1.1 e \texttt{github.com/mvneves/gompi}.
+\todo{Raffaella}{rede de interconexão entre os nós (ver manual do LAD).}
+
+\paragraph{Configurações.}
+Todas com $N = 5000$, em três séries (nós $\times$ processos por nó):
+referência sequencial em 1 nó; escalabilidade $1\times2$, $1\times4$, $1\times6$,
+$1\times8$, $2\times8$, $4\times8$; rede $1\times8$, $2\times4$, $4\times2$;
+processos por núcleo $1\times8$, $1\times16$, $1\times32$ (este com
+\texttt{--oversubscribe} no \texttt{mpirun}, pois o Slurm reserva no máximo
+16 tarefas por nó). A configuração $1\times8$ foi executada uma vez e usada
+nas três séries.
+
+\paragraph{Procedimento.}
+Todas as execuções, inclusive a sequencial, foram feitas por \texttt{sbatch}
+com \texttt{--exclusive}; nada foi medido no frontend. Cada job executa
+10 repetições da sua configuração, imprime no início a data,
+\texttt{SLURM\_JOB\_ID} e \texttt{SLURM\_JOB\_NODELIST} e, no fim, a data.
+Os \texttt{.out} foram guardados sem edição em \texttt{resultados/out/}, com o
+número do job no nome. O script \texttt{analise/agrega.py} extrai os tempos
+(gerando \texttt{execucoes.csv}, uma linha por execução) e calcula mediana,
+mínimo e máximo de cada configuração.
+\todo{Raffaella}{números dos jobs de cada configuração e o \textit{binding}
+usado (\texttt{--report-bindings}); limite de 2 jobs na fila e como foi contornado
+(\texttt{submeter.sh}).}
