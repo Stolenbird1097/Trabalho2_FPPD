@@ -37,3 +37,23 @@ sequencial/sequencial
 paralelo/paralelo
 bin/
 *.zip
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+.DocumentRevisions-V100
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Arquivos temporários do Office (abertos no PowerPoint/Word no macOS)
+~$*
+
+# Livros (cópias locais, não versionar)
+material/livros da cadeira */
