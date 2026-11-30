@@ -1,0 +1,194 @@
+Sequencial: N=500, host=atlantica01
+Tempo de geração:       0.010 s
+Tempo de multiplicação: 0.161 s
+Tempo total:            0.171 s
+Verificação:
+  C[0][0]     = 125.948147746505057
+  C[0][N-1]   = 120.388294978195532
+  C[N-1][0]   = 127.910007649094666
+  C[N-1][N-1] = 125.410179975843832
+  Checksum    = 31362491.152585014700890
+Referência:   Checksum    = 31362491.152585014700890
+== P=1 em 1 nó
+Paralelo: N=500, processos=1, host=atlantica01 (rank 0)
+Divisão: blocos de linhas de A, 500 a 500 linhas por processo
+Tempo de geração:       0.010 s
+Tempo de distribuição:  0.000 s
+Tempo de cálculo:       0.161 s
+Tempo de coleta:        0.000 s
+Tempo total:            0.170 s
+Cálculo rank 0: 0.161 s (host=atlantica01, linhas=500, distribuição=0.000 s)
+Cálculo por processo:   min=0.161 s, mediana=0.161 s, max=0.161 s
+Verificação:
+  C[0][0]     = 125.948147746505057
+  C[0][N-1]   = 120.388294978195532
+  C[N-1][0]   = 127.910007649094666
+  C[N-1][N-1] = 125.410179975843832
+  Checksum    = 31362491.152585014700890
+RESULTADO P=1 em 1 nó: OK
+== P=2 em 1 nó
+Paralelo: N=500, processos=2, host=atlantica01 (rank 0)
+Divisão: blocos de linhas de A, 250 a 250 linhas por processo
+Tempo de geração:       0.009 s
+Tempo de distribuição:  0.002 s
+Tempo de cálculo:       0.081 s
+Tempo de coleta:        0.001 s
+Tempo total:            0.093 s
+Cálculo rank 0: 0.081 s (host=atlantica01, linhas=250, distribuição=0.002 s)
+Cálculo rank 1: 0.081 s (host=atlantica01, linhas=250, distribuição=0.002 s)
+Cálculo por processo:   min=0.081 s, mediana=0.081 s, max=0.081 s
+Verificação:
+  C[0][0]     = 125.948147746505057
+  C[0][N-1]   = 120.388294978195532
+  C[N-1][0]   = 127.910007649094666
+  C[N-1][N-1] = 125.410179975843832
+  Checksum    = 31362491.152585014700890
+RESULTADO P=2 em 1 nó: OK
+== P=3 em 1 nó
+Paralelo: N=500, processos=3, host=atlantica01 (rank 0)
+Divisão: blocos de linhas de A, 166 a 167 linhas por processo
+Tempo de geração:       0.012 s
+Tempo de distribuição:  0.004 s
+Tempo de cálculo:       0.054 s
+Tempo de coleta:        0.001 s
+Tempo total:            0.071 s
+Cálculo rank 0: 0.054 s (host=atlantica01, linhas=167, distribuição=0.004 s)
+Cálculo rank 1: 0.054 s (host=atlantica01, linhas=167, distribuição=0.003 s)
+Cálculo rank 2: 0.054 s (host=atlantica01, linhas=166, distribuição=0.004 s)
+Cálculo por processo:   min=0.054 s, mediana=0.054 s, max=0.054 s
+Verificação:
+  C[0][0]     = 125.948147746505057
+  C[0][N-1]   = 120.388294978195532
+  C[N-1][0]   = 127.910007649094666
+  C[N-1][N-1] = 125.410179975843832
+  Checksum    = 31362491.152585014700890
+RESULTADO P=3 em 1 nó: OK
+== P=7 em 1 nó
+Paralelo: N=500, processos=7, host=atlantica01 (rank 0)
+Divisão: blocos de linhas de A, 71 a 72 linhas por processo
+Tempo de geração:       0.009 s
+Tempo de distribuição:  0.006 s
+Tempo de cálculo:       0.030 s
+Tempo de coleta:        0.002 s
+Tempo total:            0.046 s
+Cálculo rank 0: 0.029 s (host=atlantica01, linhas=72, distribuição=0.005 s)
+Cálculo rank 1: 0.026 s (host=atlantica01, linhas=72, distribuição=0.004 s)
+Cálculo rank 2: 0.030 s (host=atlantica01, linhas=72, distribuição=0.005 s)
+Cálculo rank 3: 0.025 s (host=atlantica01, linhas=71, distribuição=0.005 s)
+Cálculo rank 4: 0.029 s (host=atlantica01, linhas=71, distribuição=0.005 s)
+Cálculo rank 5: 0.025 s (host=atlantica01, linhas=71, distribuição=0.005 s)
+Cálculo rank 6: 0.029 s (host=atlantica01, linhas=71, distribuição=0.005 s)
+Cálculo por processo:   min=0.025 s, mediana=0.029 s, max=0.030 s
+Verificação:
+  C[0][0]     = 125.948147746505057
+  C[0][N-1]   = 120.388294978195532
+  C[N-1][0]   = 127.910007649094666
+  C[N-1][N-1] = 125.410179975843832
+  Checksum    = 31362491.152585014700890
+RESULTADO P=7 em 1 nó: OK
+== P=16 em 1 nó
+Paralelo: N=500, processos=16, host=atlantica01 (rank 0)
+Divisão: blocos de linhas de A, 31 a 32 linhas por processo
+Tempo de geração:       0.012 s
+Tempo de distribuição:  0.010 s
+Tempo de cálculo:       0.039 s
+Tempo de coleta:        0.004 s
+Tempo total:            0.065 s
+Cálculo rank 0: 0.039 s (host=atlantica01, linhas=32, distribuição=0.010 s)
+Cálculo rank 1: 0.039 s (host=atlantica01, linhas=32, distribuição=0.008 s)
+Cálculo rank 2: 0.039 s (host=atlantica01, linhas=32, distribuição=0.008 s)
+Cálculo rank 3: 0.039 s (host=atlantica01, linhas=32, distribuição=0.008 s)
+Cálculo rank 4: 0.039 s (host=atlantica01, linhas=31, distribuição=0.008 s)
+Cálculo rank 5: 0.038 s (host=atlantica01, linhas=31, distribuição=0.008 s)
+Cálculo rank 6: 0.038 s (host=atlantica01, linhas=31, distribuição=0.008 s)
+Cálculo rank 7: 0.038 s (host=atlantica01, linhas=31, distribuição=0.008 s)
+Cálculo rank 8: 0.038 s (host=atlantica01, linhas=31, distribuição=0.009 s)
+Cálculo rank 9: 0.038 s (host=atlantica01, linhas=31, distribuição=0.009 s)
+Cálculo rank 10: 0.038 s (host=atlantica01, linhas=31, distribuição=0.009 s)
+Cálculo rank 11: 0.038 s (host=atlantica01, linhas=31, distribuição=0.009 s)
+Cálculo rank 12: 0.038 s (host=atlantica01, linhas=31, distribuição=0.009 s)
+Cálculo rank 13: 0.038 s (host=atlantica01, linhas=31, distribuição=0.009 s)
+Cálculo rank 14: 0.038 s (host=atlantica01, linhas=31, distribuição=0.010 s)
+Cálculo rank 15: 0.038 s (host=atlantica01, linhas=31, distribuição=0.010 s)
+Cálculo por processo:   min=0.038 s, mediana=0.038 s, max=0.039 s
+Verificação:
+  C[0][0]     = 125.948147746505057
+  C[0][N-1]   = 120.388294978195532
+  C[N-1][0]   = 127.910007649094666
+  C[N-1][N-1] = 125.410179975843832
+  Checksum    = 31362491.152585014700890
+RESULTADO P=16 em 1 nó: OK
+== P=8 em 2 nós (4 por nó)
+Paralelo: N=500, processos=8, host=atlantica01 (rank 0)
+Divisão: blocos de linhas de A, 62 a 63 linhas por processo
+Tempo de geração:       0.013 s
+Tempo de distribuição:  0.014 s
+Tempo de cálculo:       0.034 s
+Tempo de coleta:        0.007 s
+Tempo total:            0.068 s
+Cálculo rank 0: 0.027 s (host=atlantica01, linhas=63, distribuição=0.013 s)
+Cálculo rank 1: 0.026 s (host=atlantica01, linhas=63, distribuição=0.006 s)
+Cálculo rank 2: 0.026 s (host=atlantica01, linhas=63, distribuição=0.006 s)
+Cálculo rank 3: 0.026 s (host=atlantica01, linhas=63, distribuição=0.006 s)
+Cálculo rank 4: 0.034 s (host=atlantica07, linhas=62, distribuição=0.009 s)
+Cálculo rank 5: 0.033 s (host=atlantica07, linhas=62, distribuição=0.012 s)
+Cálculo rank 6: 0.033 s (host=atlantica07, linhas=62, distribuição=0.013 s)
+Cálculo rank 7: 0.033 s (host=atlantica07, linhas=62, distribuição=0.014 s)
+Cálculo por processo:   min=0.026 s, mediana=0.030 s, max=0.034 s
+Verificação:
+  C[0][0]     = 125.948147746505057
+  C[0][N-1]   = 120.388294978195532
+  C[N-1][0]   = 127.910007649094666
+  C[N-1][N-1] = 125.410179975843832
+  Checksum    = 31362491.152585014700890
+RESULTADO P=8 em 2 nós (4 por nó): OK
+== P=32 em 1 nó (oversubscribe)
+Paralelo: N=500, processos=32, host=atlantica01 (rank 0)
+Divisão: blocos de linhas de A, 15 a 16 linhas por processo
+Tempo de geração:       0.012 s
+Tempo de distribuição:  0.057 s
+Tempo de cálculo:       0.038 s
+Tempo de coleta:        0.017 s
+Tempo total:            0.124 s
+Cálculo rank 0: 0.024 s (host=atlantica01, linhas=16, distribuição=0.044 s)
+Cálculo rank 1: 0.013 s (host=atlantica01, linhas=16, distribuição=0.009 s)
+Cálculo rank 2: 0.031 s (host=atlantica01, linhas=16, distribuição=0.018 s)
+Cálculo rank 3: 0.037 s (host=atlantica01, linhas=16, distribuição=0.019 s)
+Cálculo rank 4: 0.026 s (host=atlantica01, linhas=16, distribuição=0.021 s)
+Cálculo rank 5: 0.041 s (host=atlantica01, linhas=16, distribuição=0.021 s)
+Cálculo rank 6: 0.029 s (host=atlantica01, linhas=16, distribuição=0.021 s)
+Cálculo rank 7: 0.022 s (host=atlantica01, linhas=16, distribuição=0.021 s)
+Cálculo rank 8: 0.025 s (host=atlantica01, linhas=16, distribuição=0.021 s)
+Cálculo rank 9: 0.014 s (host=atlantica01, linhas=16, distribuição=0.021 s)
+Cálculo rank 10: 0.037 s (host=atlantica01, linhas=16, distribuição=0.021 s)
+Cálculo rank 11: 0.019 s (host=atlantica01, linhas=16, distribuição=0.012 s)
+Cálculo rank 12: 0.021 s (host=atlantica01, linhas=16, distribuição=0.021 s)
+Cálculo rank 13: 0.043 s (host=atlantica01, linhas=16, distribuição=0.021 s)
+Cálculo rank 14: 0.010 s (host=atlantica01, linhas=16, distribuição=0.021 s)
+Cálculo rank 15: 0.036 s (host=atlantica01, linhas=16, distribuição=0.021 s)
+Cálculo rank 16: 0.018 s (host=atlantica01, linhas=16, distribuição=0.036 s)
+Cálculo rank 17: 0.021 s (host=atlantica01, linhas=16, distribuição=0.038 s)
+Cálculo rank 18: 0.020 s (host=atlantica01, linhas=16, distribuição=0.038 s)
+Cálculo rank 19: 0.033 s (host=atlantica01, linhas=16, distribuição=0.038 s)
+Cálculo rank 20: 0.019 s (host=atlantica01, linhas=15, distribuição=0.038 s)
+Cálculo rank 21: 0.018 s (host=atlantica01, linhas=15, distribuição=0.038 s)
+Cálculo rank 22: 0.036 s (host=atlantica01, linhas=15, distribuição=0.038 s)
+Cálculo rank 23: 0.016 s (host=atlantica01, linhas=15, distribuição=0.038 s)
+Cálculo rank 24: 0.019 s (host=atlantica01, linhas=15, distribuição=0.038 s)
+Cálculo rank 25: 0.022 s (host=atlantica01, linhas=15, distribuição=0.039 s)
+Cálculo rank 26: 0.029 s (host=atlantica01, linhas=15, distribuição=0.039 s)
+Cálculo rank 27: 0.033 s (host=atlantica01, linhas=15, distribuição=0.029 s)
+Cálculo rank 28: 0.019 s (host=atlantica01, linhas=15, distribuição=0.039 s)
+Cálculo rank 29: 0.035 s (host=atlantica01, linhas=15, distribuição=0.039 s)
+Cálculo rank 30: 0.022 s (host=atlantica01, linhas=15, distribuição=0.039 s)
+Cálculo rank 31: 0.035 s (host=atlantica01, linhas=15, distribuição=0.042 s)
+Cálculo por processo:   min=0.010 s, mediana=0.023 s, max=0.043 s
+Verificação:
+  C[0][0]     = 125.948147746505057
+  C[0][N-1]   = 120.388294978195532
+  C[N-1][0]   = 127.910007649094666
+  C[N-1][N-1] = 125.410179975843832
+  Checksum    = 31362491.152585014700890
+RESULTADO P=32 em 1 nó (oversubscribe): OK
+== Falhas: 0
+Fim:    Sun Nov 29 22:50:19 -03 2026

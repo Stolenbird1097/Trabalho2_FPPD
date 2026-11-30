@@ -34,9 +34,10 @@ confere() {   # $1 = descrição, resto = comando
   if [ "$cs" = "$REF" ]; then echo "RESULTADO $desc: OK"; else echo "RESULTADO $desc: DIFERENTE"; falhas=$((falhas+1)); fi
 }
 
-for P in 1 2 3 7 16; do
+for P in 1 2 3 7; do
   confere "P=$P em 1 nó" mpirun -np $P --host "$NO1:16" --bind-to core ./paralelo/paralelo -n $N
 done
+confere "P=16 em 1 nó" mpirun -np 16 --host "$NO1:16" --map-by hwthread --bind-to hwthread ./paralelo/paralelo -n "$N"
 confere "P=8 em 2 nós (4 por nó)" mpirun -np 8 --map-by ppr:4:node --bind-to core ./paralelo/paralelo -n $N
 confere "P=32 em 1 nó (oversubscribe)" mpirun -np 32 --host "$NO1:32" --oversubscribe --bind-to none ./paralelo/paralelo -n $N
 
