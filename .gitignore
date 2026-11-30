@@ -54,3 +54,6 @@ Icon?
 
 # Arquivos temporários do Office (abertos no PowerPoint/Word no macOS)
 ~$*
+
+# Livros (cópias locais, não versionar)
+material/livros da cadeira */
