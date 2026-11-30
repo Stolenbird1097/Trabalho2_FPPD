@@ -45,7 +45,6 @@ code{font-family:var(--mono);font-size:.88em;color:var(--ink);background:var(--p
 .sec b{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
 .who{display:flex;align-items:center;gap:10px}
 .who .name{color:var(--ink);font-weight:600}
-.who .t{font-family:var(--mono);font-size:13px;color:var(--faint);border:1px solid var(--rule);padding:3px 8px;border-radius:4px}
 
 h2{font-size:40px;line-height:1.12;font-weight:700;letter-spacing:-.015em;margin:26px 0 8px;max-width:1080px}
 .lead{font-size:20px;color:var(--muted);line-height:1.4;max-width:1040px}

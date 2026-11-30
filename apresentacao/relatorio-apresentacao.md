@@ -22,7 +22,7 @@ Alinhado com o **roteiro do vídeo** do grupo (4:35, 7 blocos, 9 slides), com o 
 | 6 · Conclusão | 3:55 – 4:20 | Arthur | 8 | 0:25 |
 | 7 · Bibliografia e uso de IA | 4:20 – 4:35 | Juliano | 9 | 0:15 |
 
-Total: 4:35, com 25 s de folga até 5:00. Cada slide mostra no canto superior direito quem apresenta e a duração do trecho.
+Total: 4:35, com 25 s de folga até 5:00. Cada slide mostra no canto superior direito quem apresenta. Os tempos ficam só neste documento e no roteiro de falas, não aparecem nos slides, e o `.pptx` não tem notas do apresentador.
 
 ---
 

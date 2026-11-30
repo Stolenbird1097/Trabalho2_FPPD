@@ -13,7 +13,7 @@
 <section class="slide cover">
   <div class="top">
     <div class="sec"><b>01</b> Abertura</div>
-    <div class="who"><span class="name">Raffaella Aranha</span><span class="t">0:25</span></div>
+    <div class="who"><span class="name">Raffaella Aranha</span></div>
   </div>
   <img class="cover-art" src="img/golang.png" alt="Gopher, mascote da linguagem Go, programando num notebook">
   <h1>Multiplicação de matrizes com MPI em Go</h1>
@@ -39,7 +39,7 @@
 <section class="slide">
   <div class="top">
     <div class="sec"><b>02</b> Implementação</div>
-    <div class="who"><span class="name">Arthur Pimentel</span><span class="t">0:55</span></div>
+    <div class="who"><span class="name">Arthur Pimentel</span></div>
   </div>
   <h2>Blocos de linhas e coletivas feitas com Send/Recv</h2>
   <p class="lead">Só o rank 0 gera as matrizes. <code>geraMatrizes</code>, <code>multiplica</code> e <code>verifica</code> são as originais.</p>
@@ -133,7 +133,7 @@
 <section class="slide">
   <div class="top">
     <div class="sec"><b>03</b> Ambiente e desafios</div>
-    <div class="who"><span class="name">Raffaella Aranha</span><span class="t">0:40</span></div>
+    <div class="who"><span class="name">Raffaella Aranha</span></div>
   </div>
   <h2>Um nó: 8 núcleos, 16 threads. Uma conta: 2 jobs na fila</h2>
 
@@ -191,7 +191,7 @@
 <section class="slide">
   <div class="top">
     <div class="sec"><b>04</b> Resultados · tabela</div>
-    <div class="who"><span class="name">Tiago Prudencio</span><span class="t">0:25</span></div>
+    <div class="who"><span class="name">Tiago Prudencio</span></div>
   </div>
   <h2>Melhor resultado: 4×8, 18,5 s, speedup 9,48×</h2>
 
@@ -231,7 +231,7 @@
 <section class="slide">
   <div class="top">
     <div class="sec"><b>05</b> Resultados · speedup e eficiência</div>
-    <div class="who"><span class="name">Tiago Prudencio</span><span class="t">0:25</span></div>
+    <div class="who"><span class="name">Tiago Prudencio</span></div>
   </div>
   <h2>Amdahl previa 28,7× com 32 processos; medimos 9,48×</h2>
 
@@ -252,7 +252,7 @@
 <section class="slide">
   <div class="top">
     <div class="sec"><b>06</b> Resultados · fases</div>
-    <div class="who"><span class="name">Tiago Prudencio</span><span class="t">0:25</span></div>
+    <div class="who"><span class="name">Tiago Prudencio</span></div>
   </div>
   <h2>Espalhar em mais nós ajudou; empilhar no mesmo nó, não</h2>
 
@@ -273,7 +273,7 @@
 <section class="slide">
   <div class="top">
     <div class="sec"><b>07</b> Gargalo e anomalias</div>
-    <div class="who"><span class="name">Juliano Machado</span><span class="t">0:40</span></div>
+    <div class="who"><span class="name">Juliano Machado</span></div>
   </div>
   <h2>O limite é a banda de memória por socket</h2>
   <p class="lead">Cada linha de C percorre B inteira: 200 MB, contra 16 MB de L3. Um socket satura com cerca de 2 processos.</p>
@@ -317,7 +317,7 @@
 <section class="slide">
   <div class="top">
     <div class="sec"><b>08</b> Conclusão</div>
-    <div class="who"><span class="name">Arthur Pimentel</span><span class="t">0:25</span></div>
+    <div class="who"><span class="name">Arthur Pimentel</span></div>
   </div>
   <h2>Escala com sockets, não com núcleos</h2>
   <p class="lead">O tempo cai com o número de sockets em uso: 4×2 (36 s) vence 1×8 (64 s) com os mesmos 8 processos.</p>
@@ -345,7 +345,7 @@
 <section class="slide">
   <div class="top">
     <div class="sec"><b>09</b> Referências</div>
-    <div class="who"><span class="name">Juliano Machado</span><span class="t">0:15</span></div>
+    <div class="who"><span class="name">Juliano Machado</span></div>
   </div>
   <h2>Referências</h2>
   <ul class="refs">

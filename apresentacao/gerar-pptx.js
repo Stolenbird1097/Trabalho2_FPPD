@@ -77,9 +77,7 @@ function rect(slide, x, y, w, h, o = {}) {
 function header(slide, num, label, name, time) {
   T(slide, num, { x: 40, y: 50, w: 30, h: 22, size: 15, color: ACC, bold: true });
   T(slide, label, { x: 68, y: 50, w: 600, h: 22, size: 15, color: MUTED });
-  rect(slide, 1188, 48, 52, 24, { line: RULE, radius: 4 });
-  T(slide, time, { x: 1188, y: 48, w: 52, h: 24, size: 13, color: FAINT, mono: true, align: "center", valign: "middle" });
-  T(slide, name, { x: 860, y: 50, w: 316, h: 22, size: 15, color: INK, bold: true, align: "right" });
+  T(slide, name, { x: 860, y: 50, w: 380, h: 22, size: 15, color: INK, bold: true, align: "right" });
 }
 function footer(slide, runs) {
   n += 1;
@@ -163,7 +161,6 @@ pres.addSection({ title: "Abertura" });
     T(s, role, { x: 40 + i * 150, y: 624, w: 145, h: 18, size: 12.5, color: FAINT });
   });
   footer(s, [run("FPPD 98713-04 · Trabalho 2 · conta LAD "), run("fppd32010", { bold: true })]);
-  s.addNotes("Raffaella (0:00 – 0:25)\n\nOlá! Somos Raffaella, Arthur, Tiago e Juliano, e este é o nosso Trabalho 2 de FPPD. Paralelizamos a multiplicação de matrizes de 5000 por 5000 com MPI em Go, usando o pacote gompi, e medimos tudo no cluster Atlântica do LAD. Foram 11 configurações, 10 repetições cada, totalizando 110 execuções.");
 }
 
 // ---------- 2 · IMPLEMENTAÇÃO ----------
@@ -242,7 +239,6 @@ pres.addSection({ title: "Implementação" });
     run(" original, sem trocar dados durante o cálculo. Como o gompi não tem coletivas, tudo usa "), code("Send"), run("/"), code("Recv"),
     run(": B vai a todos pela árvore, os blocos de A saem do rank 0 e os de C voltam direto à posição certa.")], 16.5);
   footer(s, [run("Fonte: "), code("paralelo/main.go", { color: FAINT }), run(", relatório seção 2")]);
-  s.addNotes("Arthur (0:25 – 1:20)\n\nA matriz A é dividida em blocos de linhas contíguas, um por processo. Quando N não é divisível, os primeiros processos ganham uma linha a mais, então qualquer número de processos funciona. Escolhemos linhas porque cada linha de C só depende da linha de A e da matriz B inteira: cada processo chama a função multiplica original, sem trocar dados durante o cálculo.\n\nSó o rank 0 gera as matrizes. Como o gompi não tem operações coletivas, montamos tudo com Send e Recv: a B, que tem 200 megabytes, vai para todos por um broadcast em árvore binomial; os blocos de A saem do rank 0 para cada processo; e os blocos de C voltam direto para a posição certa. Em todas as 100 execuções paralelas o checksum foi igual ao da versão sequencial.");
 }
 
 // ---------- 3 · AMBIENTE E DESAFIOS ----------
@@ -287,7 +283,6 @@ pres.addSection({ title: "Ambiente e desafios" });
     if (i < 2) s.addShape(pres.shapes.LINE, { x: P(660), y: P(y + 88), w: P(580), h: 0, line: { color: RULE, width: 0.75 } });
   });
   footer(s, [run("Fonte: "), code("lscpu", { color: FAINT }), run(" (job 47726), "), code("guia/acesso-lad.md", { color: FAINT }), run(", "), code("jobs/", { color: FAINT }), run(", relatório seção 3")]);
-  s.addNotes("Raffaella (1:20 – 2:00)\n\nCada nó do Atlântica tem dois processadores Xeon com 4 núcleos e Hyper-Threading, ou seja, 8 núcleos e 16 threads. Tivemos alguns desafios. O cluster só aceita 2 jobs na fila por conta, e o grupo tinha uma conta só; então escrevemos um script que fica no frontend e submete o próximo job assim que abre vaga. O 1×32 precisou de oversubscribe, porque o Slurm reserva no máximo 16 tarefas por nó. E, para cada medição valer, todos os jobs rodaram com exclusive, 10 repetições, e os arquivos de saída foram guardados sem edição.");
 }
 
 // ---------- 4 · TABELA ----------
@@ -322,11 +317,10 @@ pres.addSection({ title: "Resultados" });
   stat(s, sx, 438, 220, "≈ 270", "", "teto de Amdahl 1/f", { h: 74 });
   stat(s, sx, 538, 240, "< 1,5 %", "", "variação entre repetições,\nexceto 1×32 (9,3 %)", { neutral: true, h: 82 });
   footer(s, [run("Mediana de 10 execuções por configuração · "), code("resultados/tabela.md", { color: FAINT }), run(" · relatório Tabela 1")]);
-  s.addNotes("Tiago (2:00 – 2:25)\n\nA versão sequencial leva 175,7 segundos. A geração das matrizes, que é a única parte sequencial, leva 0,65 segundo, então a fração sequencial é 0,37 % e o teto de Amdahl fica em torno de 270. O melhor resultado foi o 4×8, com 32 processos: 18,5 segundos, speedup de 9,48. As repetições variaram menos de 1,5 %, exceto no 1×32.");
 }
 
 // ---------- 5 e 6 · GRÁFICOS ----------
-function twoCharts(num, label, title, left, right, foot, notes) {
+function twoCharts(num, label, title, left, right, foot) {
   const s = pres.addSlide({ masterName: "CONTEUDO", sectionTitle: "Resultados" });
   header(s, num, label, "Tiago Prudencio", "0:25");
   s.addText(title, { placeholder: "title" });
@@ -338,18 +332,15 @@ function twoCharts(num, label, title, left, right, foot, notes) {
     T(s, [run(capB + " ", { bold: true, color: INK }), ...capT], { x, y: 578, w, h: 46, size: 14.5, color: MUTED });
   });
   footer(s, foot);
-  s.addNotes(notes);
 }
 twoCharts("05", "Resultados · speedup e eficiência", "Amdahl previa 28,7× com 32 processos; medimos 9,48×",
   ["speedup.png", 1280, 960, "Speedup log-log com ideal e Amdahl", "Speedup (log-log):", [run("o medido fica a um terço do previsto por Amdahl.")]],
   ["eficiencia.png", 1280, 880, "Eficiência da série de escalabilidade", "Eficiência:", [run("67,6 % no 1×2, depois entre 27 e 35 %. O tempo cai até o 4×8, o "), run("sweet spot", { italic: true }), run(" da série.")]],
-  [run("Série de escalabilidade · "), code("graficos/speedup.png", { color: FAINT }), run(", "), code("graficos/eficiencia.png", { color: FAINT })],
-  "Tiago (2:25 – 2:50)\n\nNo gráfico log-log dá para ver a distância: para 32 processos, Amdahl prevê 28,7, e medimos 9,48, um terço. A melhor eficiência é do 1×2, com 68 %; depois ela fica entre 27 e 35 %. Mesmo assim o tempo continua caindo até o 4×8, que é o sweet spot desta série.");
+  [run("Série de escalabilidade · "), code("graficos/speedup.png", { color: FAINT }), run(", "), code("graficos/eficiencia.png", { color: FAINT })]);
 twoCharts("06", "Resultados · fases", "Espalhar em mais nós ajudou; empilhar no mesmo nó, não",
   ["fases_rede.png", 1800, 1120, "Fases da série de rede", "Rede (8 processos):", [run("4×2 leva 36 s, quase metade do 1×8 (64 s). A comunicação custa só 1 a 2\u00A0s.")]],
   ["fases_proc_nucleo.png", 1800, 1120, "Fases da série de processos por núcleo", "Processos por núcleo (1 nó):", [run("64 s (1×8) → 69 s (1×16) → 75 s (1×32). O Hyper\u2011Threading não compensou.")]],
-  [run("Mediana de 10 execuções por fase · "), code("graficos/fases_rede.png", { color: FAINT }), run(", "), code("graficos/fases_proc_nucleo.png", { color: FAINT })],
-  "Tiago (2:50 – 3:15)\n\nNa série de rede, com 8 processos, o 4×2 levou 36 segundos, quase metade do 1×8, mesmo usando a rede. A comunicação custa só 1 a 2 segundos. Já na série de processos por núcleo, passar de 8 para 16 e 32 processos no mesmo nó piora: 64, 69 e 75 segundos. O Hyper-Threading não compensou.");
+  [run("Mediana de 10 execuções por fase · "), code("graficos/fases_rede.png", { color: FAINT }), run(", "), code("graficos/fases_proc_nucleo.png", { color: FAINT })]);
 
 // ---------- 7 · GARGALO ----------
 pres.addSection({ title: "Gargalo e anomalias" });
@@ -380,7 +371,6 @@ pres.addSection({ title: "Gargalo e anomalias" });
   rect(s, fx, 196, fw, fh, { line: RULE, radius: 6, fill: WHITE });
   s.addImage({ path: path.join(IMG, "calculo_por_processo.png"), x: P(fx + (fw - iw) / 2), y: P(196 + 6), w: P(iw), h: P(ih), altText: "Tempo de cálculo do processo mais rápido e mais lento por configuração" });
   footer(s, [run("Fonte: "), code("--report-bindings", { color: FAINT }), run(" nos "), code(".out", { color: FAINT }), run(", "), code("calculo_ranks.csv", { color: FAINT }), run(", relatório seção 5")]);
-  s.addNotes("Juliano (3:15 – 3:55)\n\nO que explica tudo isso? Cada linha de C percorre a B inteira, 200 megabytes, muito mais que os 16 de cache. Então o cálculo é limitado pela banda de memória de cada socket, que satura com uns 2 processos. E o OpenMPI enche primeiro o socket 0. Por isso o 1×4 quase empata com o 1×2, e no 1×6 os processos do socket 0 levam 82 segundos e os do socket 1, só 43.\n\n(opcional) Vimos também duas anomalias: o nó atlantica10 calcula em 9 segundos, contra 15 nos outros, e a distribuição do 2×8 levou 7 segundos, provavelmente pelo enlace entre dois nós.");
 }
 
 // ---------- 8 · CONCLUSÃO ----------
@@ -407,7 +397,6 @@ pres.addSection({ title: "Conclusão" });
     cx += cw + 12;
   });
   footer(s, "Fonte: relatório seção 6");
-  s.addNotes("Arthur (3:55 – 4:20)\n\nConcluindo: a versão paralela deu o resultado correto em todas as execuções e chegou a um speedup de 9,48. O que limita não é a fração sequencial, mas a banda de memória: o tempo cai com o número de sockets, não de núcleos. Com mais tempo, testaríamos distribuir os processos entre os dois sockets e dividir em blocos 2D.");
 }
 
 // ---------- 9 · REFERÊNCIAS ----------
@@ -428,7 +417,6 @@ pres.addSection({ title: "Referências" });
   item(660, 242, 66, "MPI", [run("Documentação do OpenMPI 4.1, "), code("mpirun"), run("\nopen-mpi.org/doc/v4.1/man1/mpirun.1.php", { color: MUTED })]);
   item(660, 326, 66, "Ferramentas de IA", [run("Claude (Anthropic), modelo Claude Opus. "), run("Etapas e finalidade na seção 7 do relatório.", { color: MUTED })]);
   footer(s, "");
-  s.addNotes("Juliano (4:20 – 4:35)\n\nNossas referências foram as aulas 17 a 19, os exemplos do lad-go-mpi, o pacote gompi, o manual do LAD e a documentação do OpenMPI. O uso de ferramentas de IA está descrito no relatório. Obrigado!");
 }
 
 (async () => {
