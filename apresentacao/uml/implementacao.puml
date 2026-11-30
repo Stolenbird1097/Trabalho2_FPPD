@@ -1,0 +1,109 @@
+@startuml implementacao
+' Cenário do slide 2: versão paralela da multiplicação C = A × B (paralelo/main.go).
+' Exemplo com p = 4 processos e N = 5000 (5000 / 4 = 1250 linhas por processo).
+
+skinparam backgroundColor #FFFFFF
+skinparam dpi 200
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundCorner 6
+skinparam sequenceMessageAlign center
+skinparam ArrowColor #16181D
+skinparam sequence {
+  LifeLineBorderColor #8A909B
+  LifeLineBackgroundColor #F6F7F8
+  ParticipantBorderColor #2580DE
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantFontColor #16181D
+  ParticipantFontStyle bold
+  GroupBorderColor #CFD3D8
+  GroupBackgroundColor #F6F7F8
+  GroupHeaderFontColor #2580DE
+  DividerBackgroundColor #E3E5E8
+  DividerBorderColor #CFD3D8
+  DividerFontColor #16181D
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #9DC8F5
+  FontColor #5B6270
+}
+
+title Versão paralela: C = A × B com MPI em Go (gompi)\np = 4 processos, N = 5000
+
+participant "rank 0" as R0 #DCEBFA
+participant "rank 1" as R1
+participant "rank 2" as R2
+participant "rank 3" as R3
+
+note over R0, R3
+  Todos chamam divideLinhas(5000, 4): cada processo fica com 1250 linhas seguidas de A
+  (rank 0: 0–1249 · rank 1: 1250–2499 · rank 2: 2500–3749 · rank 3: 3750–4999).
+  Se N não for divisível, os N mod p primeiros ganham uma linha a mais.
+end note
+
+== Barrier (início da medição, t0) ==
+
+group Fase 1 · geração
+  R0 -> R0 : geraMatrizes(5000)\nsó o rank 0 gera A e B
+end
+
+== Barrier (t1) ==
+
+group Fase 2 · distribuição
+  note over R0, R3 : B inteira (200 MB) por broadcast em árvore binomial: ⌈log₂ 4⌉ = 2 etapas
+  R0 -[#2580DE]> R2 : Send(B) · etapa 1
+  par etapa 2
+    R0 -[#2580DE]> R1 : Send(B)
+  else
+    R2 -[#2580DE]> R3 : Send(B)
+  end
+  note over R0, R3 : blocos de A: o rank 0 envia, em ordem de rank, o bloco de cada processo
+  R0 -[#2580DE]> R1 : Send(A[1250–2499])
+  R0 -[#2580DE]> R2 : Send(A[2500–3749])
+  R0 -[#2580DE]> R3 : Send(A[3750–4999])
+  note right of R0 : o rank 0 fica com\nA[0–1249]
+end
+
+== Barrier (t2) ==
+
+group Fase 3 · cálculo (sem troca de mensagens)
+  par
+    R0 -> R0 : multiplica(A[0–1249], B)\n→ direto em C[0–1249]
+  else
+    R1 -> R1 : multiplica(bloco, B)
+  else
+    R2 -> R2 : multiplica(bloco, B)
+  else
+    R3 -> R3 : multiplica(bloco, B)
+  end
+end
+
+== Barrier (t3) ==
+
+group Fase 4 · coleta
+  R1 -[#8A909B]-> R0 : Send(bloco de C)\n→ C[1250–2499]
+  R2 -[#8A909B]-> R0 : Send(bloco de C)\n→ C[2500–3749]
+  R3 -[#8A909B]-> R0 : Send(bloco de C)\n→ C[3750–4999]
+  note right of R0 : cada bloco é recebido\ndireto na posição final de C
+end
+
+== Fim da medição no rank 0 (t4) ==
+
+group Fora da medição
+  R1 --> R0 : tempos e host
+  R2 --> R0 : tempos e host
+  R3 --> R0 : tempos e host
+  R0 -> R0 : imprime os tempos das 4 fases\ne verifica(C): checksum
+end
+
+legend right
+  <color:#2580DE>━━</color> distribuição (B e blocos de A)
+  <color:#8A909B>- - -</color> coleta (blocos de C)
+  Barrier: todos esperam o processo mais lento;
+  cada fase vale o tempo do mais lento.
+  Só Send, Recv e Barrier (o gompi não tem coletivas).
+endlegend
+
+@enduml
