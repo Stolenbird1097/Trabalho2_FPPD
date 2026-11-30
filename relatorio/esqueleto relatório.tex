@@ -1,0 +1,69 @@
+% =====================================================================
+% Relatório do T2 de FPPD: Processamento Paralelo com MPI (Go)
+% Compilar dentro de relatorio/:  latexmk -pdf main.tex
+% (ou pdflatex main.tex duas vezes; no Overleaf, main.tex é o principal)
+%
+% Limite: 4 a 6 páginas. Cada seção está em secoes/ e tem um \todo com
+% o responsável. Para a versão final, troque \mostrartodostrue por
+% \mostrartodosfalse: os \todo somem e o PDF acusa se algum ficou.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=1pt, topsep=3pt}
+
+% Figuras geradas por: python3 analise/agrega.py resultados/out/*.out --graficos
+\graphicspath{{../resultados/graficos/}}
+
+% ---------------------------------------------------------------------
+% Marcadores de pendência
+\newif\ifmostrartodos
+\mostrartodostrue   % <- \mostrartodosfalse na versão final
+\newcommand{\todo}[2]{%
+  \ifmostrartodos{\color{red}\textbf{[TODO #1]} #2}%
+  \else\PackageWarning{relatorio}{TODO pendente de #1}\fi}
+
+% Figura que ainda pode não existir: mostra uma caixa no lugar
+\newcommand{\figura}[3][0.48\textwidth]{%
+  \IfFileExists{../resultados/graficos/#2.png}%
+    {\includegraphics[width=#1]{#2}}%
+    {\fbox{\parbox[c][0.25\textheight][c]{\dimexpr#1-2\fboxsep-2\fboxrule}{\centering
+      {\scriptsize\texttt{\detokenize{resultados/graficos/#2.png}}}\\ ainda não gerado\\[2pt]
+      \footnotesize #3}}}}
+% ---------------------------------------------------------------------
+
+\title{\textbf{T2: Processamento Paralelo com MPI}\\[2pt]
+  \large Multiplicação de matrizes ($N = 5000$) em Go no cluster Atlântica\\[2pt]
+  \normalsize FPPD · Fundamentos de Processamento Paralelo e Distribuído (98713-04)}
+\author{Raffaella \and Arthur \and Tiago \and Juliano}
+% TODO (Raffaella): nomes completos e matrículas dos 4 integrantes
+\date{30 de novembro de 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\input{secoes/01-identificacao}
+\input{secoes/02-versao-paralela}
+\input{secoes/03-ambiente-metodologia}
+\input{secoes/04-resultados}
+\input{secoes/05-discussao}
+\input{secoes/06-conclusao}
+\input{secoes/07-uso-ia}
+\input{secoes/08-referencias}
+
+\end{document}
